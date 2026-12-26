@@ -1,1 +1,129 @@
-<!DOCTYPE html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content=noindex><title>Unlock</title><script src=https://telegram.org/js/telegram-web-app.js></script><style>:root{--bg:var(--tg-theme-bg-color,#0e1621);--card:var(--tg-theme-secondary-bg-color,#17212b);--text:var(--tg-theme-text-color,#f5f7fa);--hint:var(--tg-theme-hint-color,#8d9aa9);--btn:var(--tg-theme-button-color,#2ea6ff);--btn-text:var(--tg-theme-button-text-color,#ffffff)}*{box-sizing:border-box}body,html{height:100%}body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:28px 22px;text-align:center}.badge{width:92px;height:92px;border-radius:28px;background:var(--card);display:grid;place-items:center}.badge svg{width:44px;height:44px;stroke:var(--btn);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}h1{margin:6px 0 0;font-size:1.5rem;line-height:1.25;font-weight:700;letter-spacing:-.01em;text-wrap:balance}p{margin:0;max-width:22em;color:var(--hint)}.steps{list-style:none;margin:4px 0 0;padding:14px 18px;background:var(--card);border-radius:16px;display:flex;flex-direction:column;gap:10px;text-align:left;width:100%;max-width:21em;font-size:.95rem}.steps li{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start;color:var(--text)}.steps b{width:24px;height:24px;border-radius:50%;background:var(--btn);color:var(--btn-text);font-size:.8rem;line-height:24px;text-align:center;font-weight:600}button{appearance:none;border:0;border-radius:14px;background:var(--btn);color:var(--btn-text);font:600 1.05rem/1 inherit;font-family:inherit;padding:17px 22px;width:100%;max-width:21em;cursor:pointer;margin-top:6px}button:active{opacity:.85}button:disabled{opacity:.6;cursor:default}button:focus-visible{outline:3px solid var(--text);outline-offset:3px}.small{font-size:.86rem}.diag{font:.78rem/1.4 ui-monospace,Menlo,Consolas,monospace;opacity:.75;word-break:break-all}[hidden]{display:none!important}@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}</style></head><body><main><div class=badge aria-hidden=true><svg viewBox="0 0 24 24"><rect x=4.5 y=10.5 width=15 height=10 rx=2.5 /><path d="M8 10.5V7.5a4 4 0 0 1 7.6-1.7"/><circle cx=12 cy=15.5 r=1.3 /></svg></div><h1 id=title>Your files are ready</h1><p id=lead>One short ad unlocks them.</p><ol class=steps id=steps><li><b>1</b><span>Tap the button to watch the ad.</span></li><li><b>2</b><span>When it ends, close this window.</span></li><li><b>3</b><span>Your files are waiting in the chat.</span></li></ol><button type=button id=go>Watch ad</button><p class=small id=note>The ad opens right here, inside Telegram.</p><p class=diag id=diag hidden></p></main><script>!function(){"use strict";var t=["telebotcreator.com"];function e(t){return"string"!=typeof t||!t||t.length>512?null:/^(?:[A-Za-z0-9-]|_[0-9a-f]{2})+$/.test(t)?t.replace(/_([0-9a-f]{2})/g,function(t,e){return String.fromCharCode(parseInt(e,16))}):null}function n(e){var n;try{n=new URL(e)}catch(t){return{ok:!1,why:"not a web address"}}if("https:"!==n.protocol)return{ok:!1,why:"not https"};if(n.username||n.password)return{ok:!1,why:"address carries a login"};for(var a=n.hostname.toLowerCase(),r=0;r<t.length;r++){var o=t[r];if(a===o||a.slice(-(o.length+1))==="."+o)return{ok:!0,url:n.href,host:a}}return{ok:!1,why:"ad host not allowed: "+a,host:a}}window.__unlock={decodeTarget:e,checkTarget:n,hosts:t};var a=window.Telegram&&window.Telegram.WebApp||null,r=function(t){return document.getElementById(t)};try{a.ready(),a.expand()}catch(t){}var o="";try{o=a&&a.initDataUnsafe&&a.initDataUnsafe.start_param||""}catch(t){o=""}if(!o)try{o=new URLSearchParams(window.location.search).get("tgWebAppStartParam")||""}catch(t){o=""}var i=e(o),c=i?n(i):{ok:!1,why:o?"unreadable link":"no link"},d=r("go");if(!c.ok)return r("title").textContent="Open this from your file link",r("lead").textContent="Go back to the chat and tap your link again to get a fresh unlock page.",r("steps").hidden=!0,r("note").hidden=!0,r("diag").textContent=c.why,r("diag").hidden=!1,d.textContent="Close",void d.addEventListener("click",function(){try{a.close()}catch(t){window.history.back()}});var l=!1;d.addEventListener("click",function(){if(!l){l=!0;try{a.HapticFeedback.impactOccurred("light")}catch(t){}d.disabled=!0,d.textContent="Opening ad…",window.setTimeout(function(){window.location.replace(c.url)},120)}})}()</script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Unlock</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{
+  --bg:var(--tg-theme-bg-color,#0e1621);
+  --card:var(--tg-theme-secondary-bg-color,#17212b);
+  --text:var(--tg-theme-text-color,#f5f7fa);
+  --hint:var(--tg-theme-hint-color,#8d9aa9);
+  --btn:var(--tg-theme-button-color,#2ea6ff);
+  --btn-text:var(--tg-theme-button-text-color,#ffffff);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:28px 22px;text-align:center}
+.badge{width:92px;height:92px;border-radius:28px;background:var(--card);display:grid;place-items:center}
+.badge svg{width:44px;height:44px;stroke:var(--btn);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+h1{margin:6px 0 0;font-size:1.5rem;line-height:1.25;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+p{margin:0;max-width:22em;color:var(--hint)}
+.steps{list-style:none;margin:4px 0 0;padding:14px 18px;background:var(--card);border-radius:16px;display:flex;flex-direction:column;gap:10px;text-align:left;width:100%;max-width:21em;font-size:.95rem}
+.steps li{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start;color:var(--text)}
+.steps b{width:24px;height:24px;border-radius:50%;background:var(--btn);color:var(--btn-text);font-size:.8rem;line-height:24px;text-align:center;font-weight:600}
+button{appearance:none;border:0;border-radius:14px;background:var(--btn);color:var(--btn-text);font:600 1.05rem/1 inherit;font-family:inherit;padding:17px 22px;width:100%;max-width:21em;cursor:pointer;margin-top:6px}
+button:active{opacity:.85}
+button:disabled{opacity:.6;cursor:default}
+button:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+.small{font-size:.86rem}
+.diag{font:.78rem/1.4 ui-monospace,Menlo,Consolas,monospace;opacity:.75;word-break:break-all}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <div class="badge" aria-hidden="true">
+    <svg viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 7.6-1.7"/><circle cx="12" cy="15.5" r="1.3"/></svg>
+  </div>
+  <h1 id="title">Your files are ready</h1>
+  <p id="lead">One short ad unlocks them.</p>
+  <ol class="steps" id="steps">
+    <li><b>1</b><span>Tap the button to watch the ad.</span></li>
+    <li><b>2</b><span>When it ends, close this window.</span></li>
+    <li><b>3</b><span>Your files are waiting in the chat.</span></li>
+  </ol>
+  <button type="button" id="go">Watch ad</button>
+  <p class="small" id="note">The ad opens right here, inside Telegram.</p>
+  <p class="diag" id="diag" hidden></p>
+</main>
+<script>
+(function () {
+  "use strict";
+
+  // The only hosts this page will ever open. The bot passes the ad address in the link,
+  // so anything outside this list is refused. Add your ad host here if it differs.
+  var ALLOWED_HOSTS = ["telebotcreator.com"];
+
+  // The bot writes the ad address with every character outside A-Z a-z 0-9 - as _hh (hex).
+  function decodeTarget(packed) {
+    if (typeof packed !== "string" || !packed || packed.length > 512) return null;
+    if (!/^(?:[A-Za-z0-9-]|_[0-9a-f]{2})+$/.test(packed)) return null;
+    return packed.replace(/_([0-9a-f]{2})/g, function (whole, hex) {
+      return String.fromCharCode(parseInt(hex, 16));
+    });
+  }
+
+  function checkTarget(raw) {
+    var parsed;
+    try { parsed = new URL(raw); } catch (e) { return { ok: false, why: "not a web address" }; }
+    if (parsed.protocol !== "https:") return { ok: false, why: "not https" };
+    if (parsed.username || parsed.password) return { ok: false, why: "address carries a login" };
+    var host = parsed.hostname.toLowerCase();
+    for (var i = 0; i < ALLOWED_HOSTS.length; i++) {
+      var allowed = ALLOWED_HOSTS[i];
+      if (host === allowed || host.slice(-(allowed.length + 1)) === "." + allowed) {
+        return { ok: true, url: parsed.href, host: host };
+      }
+    }
+    return { ok: false, why: "ad host not allowed: " + host, host: host };
+  }
+
+  window.__unlock = { decodeTarget: decodeTarget, checkTarget: checkTarget, hosts: ALLOWED_HOSTS };
+
+  var tg = (window.Telegram && window.Telegram.WebApp) || null;
+  var el = function (id) { return document.getElementById(id); };
+  try { tg.ready(); tg.expand(); } catch (e) { /* opened outside Telegram */ }
+
+  var packed = "";
+  try { packed = (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) || ""; } catch (e) { packed = ""; }
+  if (!packed) {
+    try { packed = new URLSearchParams(window.location.search).get("tgWebAppStartParam") || ""; } catch (e) { packed = ""; }
+  }
+
+  var raw = decodeTarget(packed);
+  var target = raw ? checkTarget(raw) : { ok: false, why: packed ? "unreadable link" : "no link" };
+  var button = el("go");
+
+  if (!target.ok) {
+    el("title").textContent = "Open this from your file link";
+    el("lead").textContent = "Go back to the chat and tap your link again to get a fresh unlock page.";
+    el("steps").hidden = true;
+    el("note").hidden = true;
+    el("diag").textContent = target.why;
+    el("diag").hidden = false;
+    button.textContent = "Close";
+    button.addEventListener("click", function () {
+      try { tg.close(); } catch (e) { window.history.back(); }
+    });
+    return;
+  }
+
+  var started = false;
+  button.addEventListener("click", function () {
+    if (started) return;
+    started = true;
+    try { tg.HapticFeedback.impactOccurred("light"); } catch (e) { /* not available */ }
+    button.disabled = true;
+    button.textContent = "Opening ad…";
+    window.setTimeout(function () { window.location.replace(target.url); }, 120);
+  });
+})();
+</script>
+</body>
+</html>
