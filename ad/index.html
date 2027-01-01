@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Watch ad</title>
+<script>
+/* Telegram keeps its own loading screen up until a page is fully loaded, unless the page says it is ready.
+   So this small page says it first. No outside script, font or picture: nothing to wait for. */
+function tg(name, data) {
+  var d = JSON.stringify(data || {});
+  try { if (window.TelegramWebviewProxy) { window.TelegramWebviewProxy.postEvent(name, d); return; } } catch (e) {}
+  try { if (window.parent !== window) window.parent.postMessage(JSON.stringify({ eventType: name, eventData: data || {} }), '*'); } catch (e) {}
+}
+tg('web_app_ready'); tg('web_app_expand');
+tg('web_app_set_header_color', { color: '#0b3b3c' }); tg('web_app_set_background_color', { color: '#0b3b3c' });
+var ad = null;
+try {
+  var u = new URL(new URLSearchParams(location.search).get('a') || '');
+  if (u.protocol === 'https:' && !u.username && !u.password && /(^|\.)telebotcreator\.com$/.test(u.hostname)) ad = u;
+} catch (e) {}
+/* connect to the ad's server while the visitor reads; the ad itself opens only on their tap */
+if (ad) { var l = document.createElement('link'); l.rel = 'preconnect'; l.href = ad.origin; document.head.appendChild(l); }
+</script>
+<style>
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:#0b3b3c;color:#eef8f5;font:400 17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+main{min-height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px;padding:26px 22px;text-align:center}
+.b{width:104px;height:84px;border-radius:24px;background:#ffb71b;display:grid;place-items:center;box-shadow:0 7px 0 #d48a00;rotate:-5deg;margin-bottom:10px}.b svg{width:40px;fill:#0b3b3c}
+h1{margin:0;font-size:27px;line-height:1.2;font-weight:800;text-wrap:balance}p{margin:0;max-width:21em;color:#bfe8e0}
+button{width:100%;max-width:340px;min-height:60px;border:0;border-radius:18px;background:#ffb71b;color:#062728;font-family:inherit;font-size:21px;font-weight:800;line-height:1.2;cursor:pointer;box-shadow:0 5px 0 #d48a00;margin-top:8px}
+button:active{translate:0 4px;box-shadow:0 1px 0 #d48a00}button:disabled{opacity:.75}button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.s{font-size:15px}.spin{display:inline-block;width:18px;height:18px;border:3px solid #06272855;border-top-color:#062728;border-radius:50%;margin-right:10px;vertical-align:-3px;animation:r .8s linear infinite}@keyframes r{to{rotate:360deg}}
+@media(prefers-reduced-motion:reduce){.spin{animation-duration:3s}}
+</style>
+</head>
+<body>
+<main>
+  <div class="b" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3v18l15-9Z"/></svg></div>
+  <h1 id="h"></h1>
+  <p id="t" role="status"></p>
+  <button type="button" id="go"></button>
+  <p class="s" id="s"></p>
+</main>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, q = new URLSearchParams(location.search), KEY = 'opened-ads';
+  var n = parseInt(q.get('n'), 10), k = parseInt(q.get('k'), 10), label = n > 0 && k > 1 && n <= k ? 'Ad ' + n + ' of ' + k : 'Ad';
+  function opened() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }
+  /* only a short fingerprint of each address is remembered, on this phone alone */
+  function print(s) { var h = 5381, g = 52711; for (var i = 0; i < s.length; i++) { var c = s.charCodeAt(i); h = (h * 33 ^ c) >>> 0; g = (g * 31 + c) >>> 0; } return h.toString(36) + g.toString(36); }
+  var id = ad ? print(ad.href) : '', gone = false;
+  function say(h, t, b, s) { $('h').textContent = h; $('t').textContent = t; $('go').textContent = b; $('s').textContent = s; $('go').disabled = false; }
+  function close() { tg('web_app_close'); }
+  function show() {
+    if (!ad) { say('This ad can’t be opened', 'Go back to the chat and tap “Another ad” for a fresh one.', 'Back to chat', ''); $('go').onclick = close; return; }
+    if (gone || opened().indexOf(id) >= 0) { say('This ad was already opened', 'Each ad opens once. If it wasn’t counted, go back to the chat and tap “Another ad”.', 'Back to chat', ''); $('go').onclick = close; return; }
+    say(label, 'Look at it for a few seconds, then close this window with × to return to the chat.', 'Open ad', 'This ad opens once.');
+    $('go').onclick = open;
+  }
+  function open() {
+    if (gone) return;
+    gone = true;
+    var o = opened(); o.push(id); try { localStorage.setItem(KEY, JSON.stringify(o.slice(-60))); } catch (e) {}
+    $('go').disabled = true; $('go').innerHTML = '<span class="spin" aria-hidden="true"></span>Opening ad';
+    setTimeout(function () { $('s').textContent = 'Taking long? Close this window and tap “Another ad” in the chat.'; }, 7000);
+    location.replace(ad.href);
+  }
+  window.addEventListener('pageshow', function (e) { if (e.persisted) { gone = true; show(); } });
+  show();
+})();
+</script>
+</body>
+</html>
